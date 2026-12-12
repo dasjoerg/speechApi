@@ -1,75 +1,74 @@
-# React + TypeScript + Vite
+🎙️ Speech API
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Eine leistungsstarke und einfache API für Spracherkennung (Speech-to-Text) und Sprachsynthese (Text-to-Speech). Entwickelt für schnelle Integration, geringe Latenz und hohe Genauigkeit.
 
-Currently, two official plugins are available:
+✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+• Speech-to-Text (STT): Transkribiert Audiodateien (MP3, WAV, OGG) zuverlässig in Text.
+• Text-to-Speech (TTS): Wandelt Text in natürlich klingende Sprachausgaben um.
+• Mehrsprachigkeit: Unterstützt Deutsch, Englisch und weitere Sprachen automatisch.
+• REST-Schnittstelle: Einfache Anbindung an jedes Frontend oder Backend per JSON.
 
-## React Compiler
+🛠️ Voraussetzungen
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+• Python 3.10 oder höher
+• pip (Python Package Manager)
+• Optional: CUDA-fähige GPU für schnellere Inferenz (da große ML-Bibliotheken genutzt werden)
 
-## Expanding the ESLint configuration
+🚀 Installation
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. Repository klonen:bash
+git clone https://github.com/[DEIN-NUTZERNAME]/[DEIN-REPO-NAME].git
+cd [DEIN-REPO-NAME]
+Verwende Code mit Vorsicht.
+2. Virtuelle Umgebung erstellen und aktivieren:bash
+python -m venv .venv
+# Unter Linux/macOS:
+source .venv/bin/activate
+# Unter Windows:
+.venv\Scripts\activate
+Verwende Code mit Vorsicht.
+3. Abhängigkeiten installieren:bash
+pip install -r requirements.txt
+Verwende Code mit Vorsicht.
+4. Umgebungsvariablen einrichten (falls benötigt):
+Erstelle eine .env-Datei im Hauptverzeichnis:env
+PORT=8000
+MODEL_SIZE=base
+API_KEY=dein_geheimer_schluessel
+Verwende Code mit Vorsicht.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+💻 Nutzung & Start
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Starte den lokalen Server mit folgendem Befehl (Beispiel für FastAPI / Uvicorn):
+bash
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+Verwende Code mit Vorsicht.
+Die interaktive API-Dokumentation (Swagger UI) erreichst du anschließend im Browser unter http://localhost:8000/docs.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Beispiel-Anfrage (cURL)
 
-```
+Audio transkribieren (Speech-to-Text):
+bash
+curl -X POST "http://localhost:8000/api/v1/transcribe" \
+  -H "accept: application/json" \
+  -H "Content-Type: multipart/form-data" \
+  -F "file=@beispiel_audio.wav"
+Verwende Code mit Vorsicht.
+Antwort:
+json
+{
+  "status": "success",
+  "language": "de",
+  "text": "Hallo Welt, das ist ein Test der Speech API."
+}
+Verwende Code mit Vorsicht.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+📁 Projektstruktur
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Code anzeigen
+Diagramm-SVG herunterladen
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+📄 Lizenz
 
-```
+Dieses Projekt steht unter der MIT-Lizenz.
